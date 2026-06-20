@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈立繁 — ETL开发工程师 | Personal Portfolio</title>
+    <style>
+        /* ============================================================
+           CSS Variables & Reset
+           ============================================================ */
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2235;
+            --bg-card-hover: #1f2a3f;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --accent3: #34d399;
+            --accent4: #f59e0b;
+            --gradient-1: linear-gradient(135deg, #38bdf8, #818cf8);
+            --gradient-2: linear-gradient(135deg, #34d399, #38bdf8);
+            --gradient-3: linear-gradient(135deg, #f59e0b, #ef4444);
+            --border: #1e293b;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --max-width: 1100px;
+            --nav-height: 70px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+           Animated Background Particles (Canvas)
+           ============================================================ */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           Navigation
+           ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-height);
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 1px;
+            transition: all var(--transition);
+        }
+
+        /* ============================================================
+           Hero Section
+           ============================================================ */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 28px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .scroll-indicator .arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+           Sections Common
+           ============================================================ */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-line {
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           About Section
+           ============================================================ */
+        #about {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            transition: all var(--transition);
+        }
+
+        .stat-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           Skills Section
+           ============================================================ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all var(--transition);
+        }
+
+        .skill-category:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+        }
+
+        .skill-category .cat-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .skill-category h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all var(--transition);
+        }
+
+        .skill-tag:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: var(--accent);
+        }
+
+        .skill-tag.highlight-tag {
+            background: rgba(129, 140, 248, 0.12);
+            color: var(--accent2);
+            border-color: rgba(129, 140, 248, 0.25);
+        }
+
+        /* ============================================================
+           Experience Timeline
+           ============================================================ */
+        #experience {
+            background: var(--bg-secondary);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 36px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -27px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg-secondary);
+            box-shadow: 0 0 0 3px var(--border);
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all var(--transition);
+        }
+
+        .timeline-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .timeline-period {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .timeline-card h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-card .company {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .timeline-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .timeline-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ============================================================
+           Projects Section
+           ============================================================ */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .project-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-tech span {
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+        }
+
+        /* ============================================================
+           Contact Section
+           ============================================================ */
+        #contact {
+            background: var(--bg-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-info h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .contact-link .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-1);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+        }
+
+        /* ============================================================
+           Footer
+           ============================================================ */
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ============================================================
+           Scroll Reveal Animations
+           ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           Toast notification
+           ============================================================ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--accent3);
+            padding: 12px 24px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            transition: transform 0.4s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ============================================================
+           Responsive
+           ============================================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0; right: 0;
+                background: rgba(10, 14, 23, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 16px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: all var(--transition);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-toggle { display: flex; }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .timeline { padding-left: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">Lifan.C</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#experience">经历</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">📊 ETL开发工程师 · 3年经验</div>
+            <h1>你好，我是<br><span class="highlight">陈立繁</span></h1>
+            <p class="tagline">专注数据集成与数仓建设，用高效ETL管道驱动数据价值</p>
+            <p class="subtitle">Hadoop / Hive / Spark / Oracle 技术栈 | FCA-FineReport 认证 | 本科 计算机相关专业</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">📬 联系我</a>
+                <a href="#projects" class="btn btn-outline">📂 查看项目</a>
+                <a href="#" class="btn btn-outline" onclick="downloadResume()">📄 下载简历</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下滚动</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">About</div>
+                <h2 class="section-title">关于我</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>用ETL技术构建高效数据管道</h3>
+                    <p>我是一名ETL开发工程师，拥有 3 年数据开发经验。先后就职于金融和互联网行业，专注于数据集成、数仓分层建模与BI报表开发，熟练使用 Oracle、Hadoop、Hive、Spark 等大数据技术栈。</p>
+                    <p>我的技术栈涵盖从传统关系型数据库（Oracle/MySQL）到大数据平台（Hadoop/Hive/Spark）的完整ETL链路——熟练运用 Kettle、DataX、Sqoop 进行数据采集与同步，通过 HiveSQL、SparkSQL 进行数据清洗与分层建模（ODM/BDM/FDM/ADM/GDM），并利用 Shell 脚本与 Airflow/DolphinScheduler 实现任务调度自动化。</p>
+                    <p>同时具备 FineReport、FineBI、Superset 等 BI 工具的开发经验，能够独立完成从数据采集、数仓建模到可视化报表的全链路交付。工作之余持续学习 Python、Go 及阿里云 DataWorks 平台，拓展技术边界。</p>
+                </div>
+                <div class="about-stats reveal">
+                    <div class="stat-card">
+                        <div class="stat-number">3年</div>
+                        <div class="stat-label">ETL开发经验</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Hadoop</div>
+                        <div class="stat-label">大数据平台</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Oracle</div>
+                        <div class="stat-label">核心数据库</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">FCA</div>
+                        <div class="stat-label">FineReport认证</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Skills</div>
+                <h2 class="section-title">技术栈</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <div class="cat-icon">⚡</div>
+                    <h3>大数据计算 & 存储</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">Apache Hadoop</span>
+                        <span class="skill-tag highlight-tag">Apache Hive</span>
+                        <span class="skill-tag highlight-tag">Spark SQL</span>
+                        <span class="skill-tag">HDFS</span>
+                        <span class="skill-tag">MapReduce</span>
+                        <span class="skill-tag">Yarn</span>
+                        <span class="skill-tag">HiveSQL</span>
+                    </div>
+                    <h3 style="margin-top: 18px;">数据库</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">Oracle</span>
+                        <span class="skill-tag highlight-tag">MySQL</span>
+                        <span class="skill-tag">PL/SQL</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <div class="cat-icon">🔧</div>
+                    <h3>ETL工具</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">Kettle</span>
+                        <span class="skill-tag highlight-tag">Sqoop</span>
+                        <span class="skill-tag highlight-tag">DataX</span>
+                        <span class="skill-tag">Shell脚本</span>
+                    </div>
+                    <h3 style="margin-top: 18px;">任务调度</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">Airflow</span>
+                        <span class="skill-tag">DolphinScheduler</span>
+                        <span class="skill-tag">Azkaban</span>
+                        <span class="skill-tag">DAG编排</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <div class="cat-icon">📊</div>
+                    <h3>BI & 报表工具</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">FineReport</span>
+                        <span class="skill-tag highlight-tag">FineBI</span>
+                        <span class="skill-tag">Superset</span>
+                    </div>
+                    <h3 style="margin-top: 18px;">数据仓库分层</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ODM/BDM</span>
+                        <span class="skill-tag">FDM/DIM</span>
+                        <span class="skill-tag">ADM/GDM</span>
+                        <span class="skill-tag">SDM</span>
+                        <span class="skill-tag">Mapping设计</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <div class="cat-icon">💻</div>
+                    <h3>编程语言 & 平台</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight-tag">Python</span>
+                        <span class="skill-tag highlight-tag">Java</span>
+                        <span class="skill-tag">Shell</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Go</span>
+                    </div>
+                    <h3 style="margin-top: 18px;">其他</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">SVN</span>
+                        <span class="skill-tag">HUE</span>
+                        <span class="skill-tag">DataWorks</span>
+                        <span class="skill-tag">UDF开发</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Experience</div>
+                <h2 class="section-title">工作经历</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-period">2023.02 — 至今</span>
+                        <h3>ETL开发工程师</h3>
+                        <p class="company">当前公司 · 数据开发部</p>
+                        <ul>
+                            <li>负责基于 Oracle + Hadoop + Hive + Spark 的大数据平台ETL开发，使用 Shell 脚本编排复杂数据处理流程</li>
+                            <li>管理 HDFS 数据存储与 Hive 数据仓库，负责 ODM（操作数据模型）层数据接入与清洗</li>
+                            <li>编写 HiveSQL UDF 自定义函数，完成 SDM 层复杂业务逻辑处理，并基于 HUE 平台进行日常数据查询与脚本调度</li>
+                            <li>设计 ADM 应用数据层 Mapping 映射规则，通过 FineReport 实现业务报表可视化展示</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-period">2021.10 — 2023.01</span>
+                        <h3>ETL开发工程师</h3>
+                        <p class="company">前公司 · 数据平台部</p>
+                        <ul>
+                            <li>基于 Oracle + Linux + Hadoop + Hive + DataX 技术栈，负责企业级数据仓库ETL全流程开发</li>
+                            <li>负责 BDM（基础数据模型）与 ADM（应用数据模型）两层数据模型的设计、开发与维护，通过 JDIP 平台管理 BDM 层数据接入</li>
+                            <li>编写 HiveSQL 完成 FDM（基础明细层）与 DIM（维度层）数据加工，配合 Shell 脚本实现自动化调度</li>
+                            <li>编写 Mapping 文档，规范 ADM/GDM 层指标口径，通过 SVN 进行代码版本管理</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-period">2021.06 — 2021.10</span>
+                        <h3>初级ETL开发工程师</h3>
+                        <p class="company">首家公司 · 数据组</p>
+                        <ul>
+                            <li>使用 Oracle + Hadoop + Hive + Linux 技术栈，参与企业数据仓库初期建设工作</li>
+                            <li>负责编写 ETL Mapping 映射文档，完成源系统到目标系统的字段级数据转换规则设计</li>
+                            <li>编写 Shell 脚本实现 ICL 数据加载与 BI 报表数据准备，通过 HiveSQL 完成 IOL 层数据处理</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Projects</div>
+                <h2 class="section-title">精选项目</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <div class="project-icon">🏗️</div>
+                    <h3>企业数据仓库分层建设</h3>
+                    <p>基于 Oracle + Hadoop + Hive 构建完整数仓分层架构（ODM → BDM → FDM → DIM → ADM/GDM → SDM），覆盖贴源层、明细层、维度层、应用层与汇总层，支撑企业级BI报表与分析决策。</p>
+                    <div class="project-tech">
+                        <span>Oracle</span><span>Hadoop</span><span>Hive</span><span>Shell</span>
+                    </div>
+                </div>
+                <div class="project-card reveal">
+                    <div class="project-icon">🔄</div>
+                    <h3>ETL数据集成管道</h3>
+                    <p>使用 DataX、Sqoop、Kettle 实现多源异构数据（Oracle/MySQL/文件）到 Hadoop 数据湖的高效同步。通过 Shell 脚本编排复杂ETL流程，配合 Airflow/DolphinScheduler 实现定时调度与DAG依赖管理。</p>
+                    <div class="project-tech">
+                        <span>DataX</span><span>Sqoop</span><span>Kettle</span><span>Airflow</span><span>Shell</span>
+                    </div>
+                </div>
+                <div class="project-card reveal">
+                    <div class="project-icon">📊</div>
+                    <h3>BI报表平台建设</h3>
+                    <p>基于 FineReport + FineBI + Superset 搭建企业BI可视化平台，对接 ADM/GDM 应用数据层，开发管理驾驶舱、业务分析报表与实时监控大屏，覆盖销售、财务、运营等多业务线。</p>
+                    <div class="project-tech">
+                        <span>FineReport</span><span>FineBI</span><span>Superset</span><span>Oracle</span>
+                    </div>
+                </div>
+                <div class="project-card reveal">
+                    <div class="project-icon">⚙️</div>
+                    <h3>HiveSQL UDF & 自动化脚本</h3>
+                    <p>开发 HiveSQL 自定义 UDF 函数库，实现复杂业务逻辑（日期处理、字符串解析、加解密等）的SQL化封装。编写 Shell 自动化脚本，实现数据加载（ICL/IOL）、分区管理与生命周期清理。</p>
+                    <div class="project-tech">
+                        <span>HiveSQL</span><span>UDF</span><span>Java</span><span>Shell</span><span>HUE</span>
+                    </div>
+                </div>
+                <div class="project-card reveal">
+                    <div class="project-icon">🗂️</div>
+                    <h3>数据模型Mapping规范体系</h3>
+                    <p>建立企业级数据仓库 Mapping 文档规范，统一 ODM/BDM/FDM/DIM/ADM/GDM 各层字段映射规则、转换逻辑与指标口径。通过 SVN 进行版本管理，确保数据开发标准化与可追溯。</p>
+                    <div class="project-tech">
+                        <span>Mapping设计</span><span>SVN</span><span>PL/SQL</span><span>Excel</span>
+                    </div>
+                </div>
+                <div class="project-card reveal">
+                    <div class="project-icon">☁️</div>
+                    <h3>Spark SQL 离线数据处理</h3>
+                    <p>使用 Spark SQL 替代传统 HiveSQL 处理大规模离线数据计算任务，通过优化 Shuffle 分区与数据倾斜处理，大幅提升日批处理效率。探索阿里云 DataWorks 平台进行云上数据开发。</p>
+                    <div class="project-tech">
+                        <span>Spark SQL</span><span>Hive</span><span>Python</span><span>DataWorks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Contact</div>
+                <h2 class="section-title">联系我</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>期待与你交流</h3>
+                    <p>如果你有数据仓库建设、ETL开发、BI报表相关的问题或合作机会，欢迎联系我！</p>
+                    <div class="contact-links">
+                        <a href="mailto:862553706@qq.com" class="contact-link">
+                            <span class="icon">📧</span> 862553706@qq.com
+                        </a>
+                        <span class="contact-link">
+                            <span class="icon">📱</span> 13664925754
+                        </span>
+                        <span class="contact-link">
+                            <span class="icon">🎓</span> 本科 · 2017.09 — 2021.06
+                        </span>
+                        <span class="contact-link">
+                            <span class="icon">📍</span> 中国
+                        </span>
+                    </div>
+                </div>
+                <div class="contact-form reveal">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" placeholder="你的姓名" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" placeholder="your@email.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="message">留言</label>
+                            <textarea id="message" placeholder="写下你想说的话..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">发送消息 ✉️</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 陈立繁. Built with ❤️ &amp; Vanilla Code.</p>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ============================================================
+           Particle Background (Data-themed)
+           ============================================================ */
+        (function () {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    this.y = Math.random() * height;
+                }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = -10;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speed = Math.random() * 1.2 + 0.3;
+                    this.opacity = Math.random() * 0.5 + 0.05;
+                    // Colors: cyan, blue, purple mix
+                    const colors = [
+                        [56, 189, 248],   // cyan
+                        [129, 140, 248],   // indigo
+                        [52, 211, 153],    // green
+                    ];
+                    const c = colors[Math.floor(Math.random() * colors.length)];
+                    this.color = `rgba(${c[0]},${c[1]},${c[2]}`;
+                }
+                update() {
+                    this.y += this.speed;
+                    this.x += Math.sin(this.y * 0.01) * 0.3;
+                    if (this.y > height + 10) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `${this.color},${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            function initParticles(count) {
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                // Draw connections for nearby particles
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 100) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.04 * (1 - dist / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            resize();
+            initParticles(80);
+            animate();
+            window.addEventListener('resize', () => {
+                resize();
+                initParticles(80);
+            });
+        })();
+
+        /* ============================================================
+           Navigation
+           ============================================================ */
+        (function () {
+            const navbar = document.getElementById('navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+            const linkEls = navLinks.querySelectorAll('a');
+
+            // Mobile toggle
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+
+            // Close on click
+            linkEls.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // Shadow on scroll
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 10);
+            });
+
+            // Active link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const top = section.offsetTop - 100;
+                    if (window.scrollY >= top) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                linkEls.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                });
+            });
+        })();
+
+        /* ============================================================
+           Scroll Reveal Animations
+           ============================================================ */
+        (function () {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+            );
+            reveals.forEach(el => observer.observe(el));
+        })();
+
+        /* ============================================================
+           Contact Form
+           ============================================================ */
+        (function () {
+            const form = document.getElementById('contactForm');
+            const toast = document.getElementById('toast');
+
+            function showToast(message, duration = 3000) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, duration);
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !message) {
+                    showToast('⚠️ 请填写所有字段');
+                    return;
+                }
+
+                // Simulate send (replace with real API)
+                showToast('✅ 消息已发送！感谢你的留言，我会尽快回复。', 4000);
+                form.reset();
+            });
+        })();
+
+        /* ============================================================
+           Resume Download (placeholder)
+           ============================================================ */
+        function downloadResume() {
+            const toast = document.getElementById('toast');
+            toast.textContent = '📄 简历功能开发中，请通过联系方式直接索取';
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        /* ============================================================
+           Smooth scroll for nav "首页" link
+           ============================================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
